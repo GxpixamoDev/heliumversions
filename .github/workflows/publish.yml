@@ -1,0 +1,38 @@
+name: Publish signed Helium game packages
+on:
+  push:
+    tags: ['helium-*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the signed packages and publish the game version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$GITHUB_REF_NAME
+          [[ "$tag" =~ ^helium-[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          metadata="$PWD/versions/$tag"
+          source_tag=$(cat "$metadata/desktop-tag")
+          [[ "$source_tag" =~ ^v[0-9.]+-preview\.[0-9]+$ ]]
+          mkdir "$RUNNER_TEMP/game"
+          cd "$RUNNER_TEMP/game"
+          cp "$metadata"/SHA256SUMS{,.sig} .
+          # Ed25519 SubjectPublicKeyInfo for the 32-byte key embedded in the launcher.
+          { printf '\x30\x2a\x30\x05\x06\x03\x2b\x65\x70\x03\x21\x00'; base64 -d "$GITHUB_WORKSPACE/release-key.pub"; } > key.der
+          base64 -d SHA256SUMS.sig > signature
+          { printf 'horizon release %s\n' "$tag"; cat SHA256SUMS; } > signed-message
+          openssl pkeyutl -verify -rawin -pubin -keyform DER -inkey key.der -in signed-message -sigfile signature
+          files=(helium-linux-x86_64.tar.gz helium-macos-arm64.zip helium-windows-x64.zip)
+          for file in "${files[@]}"; do
+            gh release download "$source_tag" -R GxpixamoDev/HeliumClient --pattern "$file"
+          done
+          sha256sum --strict --check SHA256SUMS
+          sha256sum "${files[@]}" | diff - SHA256SUMS
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
