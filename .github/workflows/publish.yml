@@ -35,4 +35,14 @@ jobs:
           done
           sha256sum --strict --check SHA256SUMS
           sha256sum "${files[@]}" | diff - SHA256SUMS
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            mkdir published
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir published
+            for file in "${files[@]}" SHA256SUMS SHA256SUMS.sig; do cmp "$file" "published/$file"; done
+          else
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
+          fi
+      - name: Publish the public launcher index
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/publish_index.py
