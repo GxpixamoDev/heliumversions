@@ -20,7 +20,7 @@ jobs:
           [[ "$tag" =~ ^helium-[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
           metadata="$PWD/versions/$tag"
           source_tag=$(cat "$metadata/desktop-tag")
-          [[ "$source_tag" =~ ^v[0-9.]+-preview\.[0-9]+$ ]]
+          [[ "$source_tag" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?(-preview\.[0-9]+)?$ ]]
           mkdir "$RUNNER_TEMP/game"
           cd "$RUNNER_TEMP/game"
           cp "$metadata"/SHA256SUMS{,.sig} .
@@ -40,7 +40,9 @@ jobs:
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir published
             for file in "${files[@]}" SHA256SUMS SHA256SUMS.sig; do cmp "$file" "published/$file"; done
           else
-            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
+            flags=()
+            if [[ "$source_tag" == *-preview.* ]]; then flags+=(--prerelease); fi
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
           fi
       - name: Publish the public launcher index
         env:
