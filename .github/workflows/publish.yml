@@ -35,4 +35,4 @@ jobs:
           done
           sha256sum --strict --check SHA256SUMS
           sha256sum "${files[@]}" | diff - SHA256SUMS
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "Helium ${tag#helium-}" --notes-file "$metadata/README.md" "${files[@]}" SHA256SUMS SHA256SUMS.sig
