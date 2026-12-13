@@ -1,5 +1,26 @@
 [
   {
+    "tag_name": "helium-26.4.2",
+    "name": "Helium 26.4.2",
+    "body": "Helium 26.4.2 is a native Helium update for Minecraft Java Edition 26.4. Player nametags and the profile name have no background and use shadows on the name and Helium mark. The startup wordmark and settings sidebar show Helium. Right Shift → PvP & HUD uses the Video Settings layout and includes seven rainbow interface colors under General. Hold C and scroll to zoom, or open Extras → Zoom settings for the default magnification and sensitivity. The launcher lists this release in Versions and verifies the signed checksums before installing it. It includes Helium’s HUD, performance settings and replay tools.\n\nThe native game uses protocol 778 and the 26.4 resource and data pack formats. It reads and writes the 26.4 world format (data version 5136). To upgrade a 26.3 world, copy it into the new game folder. Helium uses a separate game folder by default.\n\nNew players can download the launcher for Windows x64, Apple Silicon or Linux x86-64. Fresh resource preparation uses your own Minecraft Java Edition 26.4 installation and a Java 25 JDK. [Desktop installers and Linux launcher](https://github.com/GxpixamoDev/HeliumClient/releases/tag/v26.4.2-preview.1)\n\nThe game packages below are for the launcher’s version installer. They include the native game and preparation tools. Original Helium code is licensed under MIT. The Horizon-derived engine and its modifications use LGPL-3.0-or-later. [Exact source and license notices](https://github.com/GxpixamoDev/HeliumClient/tree/e3d43a7961b4bb1d70d643b5464685379ee5377b)\n",
+    "published_at": "2026-12-13T08:17:40Z",
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "helium-linux-x86_64.tar.gz",
+        "size": 82487563
+      },
+      {
+        "name": "helium-macos-arm64.zip",
+        "size": 73304202
+      },
+      {
+        "name": "helium-windows-x64.zip",
+        "size": 84713409
+      }
+    ]
+  },
+  {
     "tag_name": "helium-26.4.1",
     "name": "Helium 26.4.1",
     "body": "Helium 26.4.1 is a native Helium update for Minecraft Java Edition 26.4. Right Shift opens Helium Settings. The local nametag and profile bar use the transparent Helium mark. The in-game wardrobe, emotes, shop and nametag underlines are removed. The matching desktop preview includes updated Companion zoom controls and official Zoomify installation for compatible Fabric instances. The launcher lists this release in Versions and verifies the signed checksums before installing it. It includes Helium’s HUD, performance settings and replay tools.\n\nThe native game uses protocol 778 and the 26.4 resource and data pack formats. It reads and writes the 26.4 world format (data version 5136). To upgrade a 26.3 world, copy it into the new game folder. Helium uses a separate game folder by default.\n\nNew players can download the launcher for Windows x64, Apple Silicon or Linux x86-64. Fresh resource preparation uses your own Minecraft Java Edition 26.4 installation and a Java 25 JDK. [Desktop installers and Linux launcher](https://github.com/GxpixamoDev/HeliumClient/releases/tag/v26.4.1-preview.1)\n\nThe game packages below are for the launcher’s version installer. They include the native game and preparation tools. Original Helium code is licensed under MIT. The Horizon-derived engine and its modifications use LGPL-3.0-or-later. [Exact source and license notices](https://github.com/GxpixamoDev/HeliumClient/tree/f0de1725b461f794b04414a16ca1be748edb6e67)\n",
