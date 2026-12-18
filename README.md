@@ -1,10 +1,27 @@
-# Helium versions
+![A Helium airship approaches the mountain landing](media/airship.png)
 
-The Helium launcher uses this repository’s [releases](https://github.com/GxpixamoDev/heliumversions/releases) to list, install and update native game versions. The desktop launcher, installers, build instructions and source are in [HeliumClient](https://github.com/GxpixamoDev/HeliumClient/tree/helium-desktop).
+# Helium game versions
 
-The launcher reads `versions.json` directly from this repository. The release workflow updates the index after the signed game packages are available.
+The **Versions** tab in [Helium Client](https://github.com/GxpixamoDev/HeliumClient) installs the native game builds published here. If you are installing Helium for the first time, start with the [Windows, macOS or Linux desktop download](https://github.com/GxpixamoDev/HeliumClient/releases).
 
-Each release includes the native Linux x64, Windows x64 and Apple Silicon game packages, a SHA-256 checksum list and its Ed25519 signature. The launcher verifies the tag and checksum list using its built-in public key before installing a package. Each release links to the corresponding source commit. Original Helium components use MIT and the Horizon-derived engine uses LGPL-3.0-or-later.
+## Choose a build
+
+1. Open **Versions** in the launcher. **In use** marks the game you are playing.
+2. Pick a build and choose **Install**. The launcher verifies the package for your system.
+3. Return to **Home**, select the instance and press **Play**. Use **Update launcher** in the sidebar to update the app separately.
+
+![Helium Versions with the current build and earlier builds available to install](media/versions.png)
+
+## Release files
+
+| File | Purpose |
+| --- | --- |
+| [versions.json](versions.json) | Game builds for the Versions tab |
+| [launcher.json](launcher.json) | Signed launcher update manifest |
+| [release-key.pub](release-key.pub) | Ed25519 public key for release verification |
+| [Version folders](versions/) | Per-release notes, desktop tags and signed checksum lists |
+
+Game archives cover Linux x86-64, Windows x64 and macOS Apple Silicon. The launcher checks the tag and signed checksums before installing a game. See the [releases](https://github.com/GxpixamoDev/heliumversions/releases) and [source licenses](https://github.com/GxpixamoDev/HeliumClient/blob/main/LICENSE.md).
 
 ## Publishing a version
 
